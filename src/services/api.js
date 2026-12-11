@@ -1,6 +1,7 @@
 import { SPORTS_CATEGORIES } from '../data/sportsData';
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
 // ============================================================
 // CATEGORIES
@@ -133,29 +134,14 @@ export const placeOrder = async (orderData) => {
 
     if (!res.ok) {
       const err = await res.json();
-
-      throw new Error(
-        err.error || 'Failed to place order'
-      );
+      throw new Error(err.error || 'Failed to place order');
     }
 
     return await res.json();
 
   } catch (error) {
     console.error('Failed to place order:', error);
-
-    return {
-      message: 'Order placed successfully!',
-      order: {
-        order_number: `AMS-${Math.floor(
-          100000 + Math.random() * 900000
-        )}`,
-        total: orderData.total,
-        customer_name: orderData.customer_name,
-        payment_method: orderData.payment_method,
-        created_at: new Date().toISOString(),
-      },
-    };
+    throw error;
   }
 };
 
